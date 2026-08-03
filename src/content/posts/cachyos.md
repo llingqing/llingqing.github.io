@@ -132,5 +132,153 @@ XMODIFIERS=@im=fcitx
 保存成功后我们需要注销用户，再次登录后打开设置，找到键盘设置项，按如图设置  
 至此，输入法安装完成
 到这里双系统安装就结束了，之后可能会出niri的美化。
+## 故障排查
+
+### 安装过程中的常见问题
+
+#### 分区失败 / 无法创建分区
+
+**症状：** 点击"新建分区"后无响应或提示"无法创建"
+
+**解决方案：**
+1. 确认已选中正确的硬盘（左侧列表中高亮显示）
+2. 如果无法创建，先点击左侧的"新建分区表"，选择 **GPT** 格式
+3. 重新尝试创建分区
+4. 检查硬盘是否已被其他操作系统占用，必要时先删除所有分区（注意备份数据）
+
+#### 安装后无法进入 Linux 系统
+
+**症状：** 重启后卡在 GRUB 菜单，或无法选择 CachyOS 启动项
+
+**解决方案：**
+1. 重启进入 BIOS，确认 `/boot/efi` 分区所在硬盘的启动顺序（优先级最高）
+2. 如果 GRUB 菜单不显示 CachyOS，执行命令更新 GRUB：
+   ```bash
+   sudo grub-mkconfig -o /boot/grub/grub.cfg
+   ```
+3. 如果仍无法启动，进入 Live USB 环境，挂载 Linux 分区后修复：
+   ```bash
+   sudo mount /dev/sdXY /mnt  # 替换 X 和 Y
+   sudo arch-chroot /mnt
+   grub-install --target=x86_64-efi --efi-directory=/boot/efi
+   ```
+
+#### Windows 启动项被删除 / 无法进入双系统菜单
+
+**症状：** 安装后 GRUB 菜单只显示 CachyOS，Windows 不见了
+
+**解决方案：**
+1. 确认在 GRUB 配置中已设置 `GRUB_DISABLE_OS_PROBER=false`（见"grub配置"部分）
+2. 执行更新命令：
+   ```bash
+   sudo grub-mkconfig -o /boot/grub/grub.cfg
+   ```
+3. 如果 Windows 仍未出现，可能是 Windows EFI 分区损坏，需要进入 Windows PE 修复
+
+#### 显卡驱动问题 / 分辨率不正常
+
+**症状：** 系统卡顿、分辨率低、屏幕闪烁
+
+**解决方案（NVIDIA 用户）：**
+```bash
+sudo pacman -S nvidia nvidia-utils
+# 重启系统
+```
+
+**解决方案（AMD 用户）：**
+```bash
+sudo pacman -S xf86-video-amdgpu
+# 重启系统
+```
+
+**解决方案（Intel 集显）：**
+```bash
+sudo pacman -S xf86-video-intel
+# 重启系统
+```
+
+#### 网络无法连接
+
+**症状：** 安装完成后无网络连接或 WiFi 不工作
+
+**解决方案：**
+1. 有线网络不工作：
+   ```bash
+   sudo systemctl restart systemd-networkd
+   ```
+2. 无线网络不工作，查看可用网络：
+   ```bash
+   nmcli device wifi list
+   ```
+3. 连接 WiFi：
+   ```bash
+   nmcli device wifi connect "SSID" password "PASSWORD"
+   ```
+
+#### 中文输入法无法使用
+
+**症状：** Fcitx5 安装后仍无法切换到中文输入法
+
+**解决方案：**
+1. 确认已修改 `/etc/environment` 文件（见"安装输入法"部分）
+2. 注销用户并重新登录
+3. 打开"设置" → "键盘"，检查是否已添加 Fcitx5
+4. 如果仍未显示，执行：
+   ```bash
+   fcitx5-configtool
+   ```
+   手动添加"Pinyin"输入法
+
+### 系统运行中的常见问题
+
+#### 系统更新失败
+
+**症状：** 运行 `pacman -Syu` 后出现错误或包冲突
+
+**解决方案：**
+```bash
+# 强制刷新所有包数据库
+sudo pacman -Sy
+
+# 再次尝试更新
+sudo pacman -Syu
+
+# 如果有包冲突，查看详细错误信息，必要时使用 paru：
+sudo paru -Syu
+```
+
+#### 系统启动缓慢
+
+**症状：** 开机从按下电源到出现桌面耗时过长
+
+**解决方案：**
+1. 检查启动过程：
+   ```bash
+   systemd-analyze
+   ```
+2. 查看耗时最长的服务：
+   ```bash
+   systemd-analyze blame
+   ```
+3. 禁用不必要的启动服务（如打印机支持）
+
+#### Niri 窗管崩溃或卡顿
+
+**症状：** 窗口管理器无响应或频繁崩溃
+
+**解决方案：**
+1. 检查日志：
+   ```bash
+   journalctl -xe
+   ```
+2. 重启 Niri（快捷键通常为 `Super+Escape`），或在终端执行：
+   ```bash
+   niri --version  # 检查版本
+   ```
+3. 如果问题持续，尝试切换到 KDE Plasma 或其他桌面环境：
+   ```bash
+   sudo pacman -S kde-plasma
+   ```
+
 参考博客：
 [仙仙客栈](https://blog.drxian.cn/archives/715)
