@@ -1,7 +1,7 @@
 ---
 title: cachyos
 published: 2026-07-14
-updated: 2026-07-14
+updated: 2026-08-03
 slug: cachyos
 image: api
 tags: [linux,niri,双系统,cachyos]
@@ -282,3 +282,143 @@ sudo paru -Syu
 
 参考博客：
 [仙仙客栈](https://blog.drxian.cn/archives/715)
+
+## 后续美化与定制
+
+CachyOS 的强大之处在于高度的定制性。安装完成后，用户可根据个人喜好进行深层定制。本部分提供 Niri 窗管的基础美化指南。
+
+### Niri 窗管基础定制
+
+Niri 是一款现代化的 Wayland 平铺窗口管理器，提供响应迅速、功耗低的窗口管理体验。大部分配置通过编辑 `~/.config/niri/config.kdl` 文件实现。
+
+#### 基础配置文件位置
+
+```bash
+mkdir -p ~/.config/niri
+vim ~/.config/niri/config.kdl
+```
+
+#### 常用自定义项
+
+**1. 修改主题和外观**
+
+编辑 `~/.config/niri/config.kdl`，查找主题配置部分（通常在文件开头），修改颜色和字体：
+
+```kdl
+// 背景颜色
+prefer-dark-mode
+
+// 字体设置
+font-family "Noto Sans CJK SC"
+font-size 11
+```
+
+**2. 快捷键自定义**
+
+在 `config.kdl` 中修改快捷键绑定。常见快捷键：
+
+```kdl
+// 打开终端
+binds {
+    "Mod+Return" = spawn "alacritty";  // 替换为你的终端应用
+}
+
+// 应用切换
+"Mod+Tab" = next-window;
+"Mod+Shift+Tab" = prev-window;
+
+// 工作区切换
+"Mod+1" = activate-workspace 1;
+"Mod+2" = activate-workspace 2;
+```
+
+**3. 工作区设置**
+
+自定义工作区数量和行为（默认 10 个工作区）：
+
+```kdl
+workspaces {
+    ws-num 10;  // 工作区数量
+}
+```
+
+**4. 监视器配置**
+
+如果使用多显示器，配置每个显示器的分辨率和刷新率：
+
+```kdl
+outputs {
+    "HDMI-1" = {
+        mode "1920x1080@60";  // 分辨率@刷新率
+        position { x 0; y 0; };
+    };
+}
+```
+
+#### 安装美化相关软件
+
+**1. 终端美化**
+
+推荐使用 Alacritty（GPU 加速终端）和 Starship（提示符美化）：
+
+```bash
+sudo pacman -S alacritty starship
+```
+
+编辑 `~/.config/alacritty/alacritty.toml`，自定义字体、主题、颜色：
+
+```toml
+[font]
+family = "Noto Sans Mono CJK SC"
+size = 11
+
+[colors.primary]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+```
+
+**2. 主题和图标**
+
+CachyOS 默认包含多套主题。安装额外主题和图标包：
+
+```bash
+sudo pacman -S papirus-icon-theme lxappearance
+```
+
+打开 `lxappearance`，选择喜欢的主题和图标。
+
+**3. 壁纸设置**
+
+设置桌面壁纸（使用 swaybg）：
+
+```bash
+sudo pacman -S swaybg
+
+# 在 ~/.config/niri/config.kdl 中添加
+exec swaybg -i /path/to/wallpaper.png
+```
+
+**4. 状态栏和通知**
+
+Niri 生态中流行的状态栏工具：
+
+```bash
+# 安装 swaybar 或 waybar
+sudo pacman -S waybar
+
+# 配置文件位置
+mkdir -p ~/.config/waybar
+```
+
+### 常用定制资源
+
+- **官方文档**：[Niri 项目主页](https://github.com/YaLTeR/niri)
+- **配置示例**：访问社区论坛和 GitHub Discussions 查看他人的配置文件
+- **AUR 社区软件**：使用 `paru -Ss` 搜索 Wayland 相关软件
+
+### 后续学习方向
+
+- 深入学习 KDL 配置语言
+- 探索 systemd 用户服务（开机自启动应用）
+- 尝试使用 Home Manager（声明式系统配置）
+- 参与 CachyOS 和 Niri 社区，分享定制成果
