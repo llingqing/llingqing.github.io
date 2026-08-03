@@ -15,18 +15,18 @@ CachyOS 为不同层级的 Linux 用户量身打造，无论是初次接触 Linu
 本教程将从安装前准备、核心安装步骤、系统设置优化到故障排查进行全方位讲解，助力大家解锁 CachyOS 的极致性能。
 ##  安装前准备
 - 不少于8G的U盘
-- win11镜像（[win11](https://www.microsoft.com/zh-cn/software-download/windows11）)
+- win11镜像（[win11](https://www.microsoft.com/zh-cn/software-download/windows11)
 ![1784017763328076938.png](https://tu.lingluoa.dpdns.org/file/obsidian/1784017774889_1784017763328076938.png)
 - cachyos镜像（cachyos 的官网：[https://cachyos.org/](https://cachyos.org/) 在页面点击 download 即可跳转下载页面）
 ![dms_capture_1784017837620.png](https://tu.lingluoa.dpdns.org/file/obsidian/1784017843223_dms_capture_1784017837620.png)
 - winPE(用来制作windows启动盘[winpe](https://www.wepe.com.cn/download.html))
-- rufus(用来制作cachyos启动盘)[rufuus](https://rufus.ie/zh/))
+- rufus(用来制作cachyos启动盘)[rufus](https://rufus.ie/zh/))
 :::warning
 务必检查镜像是否损坏!!!
 windows：
 1. 在 PowerShell 中，使用  Get-FileHash cmdlet 计算下载的 ISO 文件的哈希值。例如：
         Get-FileHash C:\Users\user1\Downloads\Contoso8_1_ENT.iso
-2.在下载页面对比hash值
+2. 在下载页面对比hash值
 cachyos：
 [说明](https://wiki.cachyos.org/cachyos_basic/download/)
 :::
@@ -104,10 +104,10 @@ sudo bash -c 'echo "Server = https://mirrors.ustc.edu.cn/cachyos/repo/\$arch/\$r
 ### 安装AUR、flatpack、shelly
 ```shell
 sudo pacman -S paru # 最主流的 AUR（Arch 用户仓库）助手，解决 Arch 官方仓库没有的软件包安装问题，支持自动处理依赖、编译源码
-sudo pacman -S flatpack（真神）
+sudo pacman -S flatpak（真神）
 sudo pacman -S shelly（现代化的Arch linux包管理器，可以在这里下到clash、qq等）
 ```
-### gurb配置
+### grub配置
 ```shell
 sudo vim /etc/default/grub
 ```
