@@ -101,7 +101,7 @@ sudo bash -c 'echo "Server = https://mirrors.ustc.edu.cn/cachyos/repo/\$arch/\$r
 **游戏用户**可以点击下方的 **Install Gaming packages**，这个可以一键安装游戏环境。（包含 STEAM 和 Lutris 等）  
 在前面的步骤我们已经设置了国内镜像源，如果没有设置或者失效了可以点击此页面的 “**排序镜像**” 即可自动选择速度最快的软件源
 ![dms_capture_1784022879121.png](https://tu.lingluoa.dpdns.org/file/obsidian/1784022889901_dms_capture_1784022879121.png)
-### 安装AUR、flatpack、shelly
+### 安装AUR、flatpak、shelly
 ```shell
 sudo pacman -S paru # 最主流的 AUR（Arch 用户仓库）助手，解决 Arch 官方仓库没有的软件包安装问题，支持自动处理依赖、编译源码
 sudo pacman -S flatpak（真神）
@@ -415,10 +415,3 @@ mkdir -p ~/.config/waybar
 - **官方文档**：[Niri 项目主页](https://github.com/YaLTeR/niri)
 - **配置示例**：访问社区论坛和 GitHub Discussions 查看他人的配置文件
 - **AUR 社区软件**：使用 `paru -Ss` 搜索 Wayland 相关软件
-
-### 后续学习方向
-
-- 深入学习 KDL 配置语言
-- 探索 systemd 用户服务（开机自启动应用）
-- 尝试使用 Home Manager（声明式系统配置）
-- 参与 CachyOS 和 Niri 社区，分享定制成果
