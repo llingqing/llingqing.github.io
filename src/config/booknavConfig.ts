@@ -25,6 +25,20 @@ export const booknavPageConfig: BooknavPageConfig = {
 // 每个数组项是一个分类组，分类组内的 items 是该分类下的书签
 export const booknavConfig: BooknavGroup[] = [
 	{
+		id: "backup",
+		name: "lingluoa",
+		desc: "另一个域名（CF）",
+		weight: 100,
+		items: [
+			{
+				title: "lingluoa",
+				url: "https://lingluoa.dpdns.org/",
+				desc: "我的另一个域名",
+				weight: 10,
+			},
+		],
+	},
+	{
 		id: "dev",
 		name: "开发",
 		icon: "material-symbols:code-rounded",
