@@ -280,8 +280,14 @@ sudo paru -Syu
    sudo pacman -S kde-plasma
    ```
 
-参考博客：
-[仙仙客栈](https://blog.drxian.cn/archives/715)
+### cachyos Windows 双系统时间不一致
+从 cachyos 系统切换到 Windows 系统的时候，会出现两个系统的时间不一致的情况，一般是相差 8 小时。下面就来分析该问题，并给出解决办法。
+在默认情况下, Linux 使用 UTC 硬件时钟, 而 Windows 使用本地时间硬件时钟. 当 Linux 同步网路时间并将当前 UTC 时间写入硬件时钟后, Windows 误认为当前的 UTC 时间为本地时间, 造成与实际时间存在不一致的情况
+一般来说, 可以将 Windows 存储的硬件时间设置为 UTC 以解决问题. 在 **Windows** 上 (以管理员身份) 运行如下 CMD 命令, 即可添加注册表项以告知 Windows 使用 UTC 硬件时钟
+```cmd
+reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_QWORD /f
+```
+或者打开「注册表编辑器」，定位到 `计算机\HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation` 目录下，新建一个`DWORD` 类型，名称为`RealTimeIsUniversal`的键，并修改键值为 1 即可。
 
 ## 后续美化与定制
 
@@ -415,3 +421,5 @@ mkdir -p ~/.config/waybar
 - **官方文档**：[Niri 项目主页](https://github.com/YaLTeR/niri)
 - **配置示例**：访问社区论坛和 GitHub Discussions 查看他人的配置文件
 - **AUR 社区软件**：使用 `paru -Ss` 搜索 Wayland 相关软件
+参考博客：
+[仙仙客栈](https://blog.drxian.cn/archives/715)

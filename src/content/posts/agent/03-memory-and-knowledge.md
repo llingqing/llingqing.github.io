@@ -2,7 +2,7 @@
 title: 《AI Agents in Depth》学习笔记（三）：用户记忆和知识库
 published: 2026-08-03
 updated: 2026-08-03
-slug: ai-agent-notes-03-memory-knowledge
+slug: 03-memory-knowledge
 image: ''
 tags: [AI Agent, LLM, 学习笔记]
 category: 学习笔记

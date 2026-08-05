@@ -1,12 +1,12 @@
 ---
 title: 《AI Agents in Depth》学习笔记（二）：上下文工程
-published: 2026-08-03
-updated: 2026-08-03
-slug: ai-agent-notes-02-context-engineering
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
+published: 2026-08-05
+updated: 2026-08-05
+slug: 02-context-engineering
+image: api
+tags: [AI Agent, LLM]
 category: 学习笔记
-draft: true
+draft: false
 ---
 
 第一章把上下文比作 Agent 的"眼睛"——Agent 只能基于它看到的信息做决策。本章系统展开**上下文工程（Context Engineering）**：对 AI 每次调用时实际"看到"的全部信息（对话历史、系统指令、工具描述等）的设计与管理，也是第一章 Harness 框架中"上下文与工具"层面的核心实现。本章路线：API 层的上下文结构 → KV Cache 硬约束 → 提示工程与提示注入防御 → Agent Skills 按需加载 → Agent 状态栏 → 上下文压缩策略。这是全书最长的章节之一，也是后续各章的技术地基。

@@ -2,7 +2,7 @@
 title: 《AI Agents in Depth》学习笔记（〇）：全书总览
 published: 2026-08-04
 updated: 2026-08-04
-slug: ai-agent-notes-00-overview
+slug: 00-overview
 image: api
 tags: [AI Agent, LLM]
 category: 学习笔记
