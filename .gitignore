@@ -29,7 +29,6 @@ yarn.lock
 # ide
 .idea
 *.iml
-.claude
 
 .lingluoaimage
 # docs
@@ -38,3 +37,8 @@ Firefly-docs/
 cache/
 package/
 .obsidian/
+
+# vibe coding
+.codex*
+.claude
+.mimocode
