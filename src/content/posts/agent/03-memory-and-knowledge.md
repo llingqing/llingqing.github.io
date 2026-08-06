@@ -1,12 +1,12 @@
 ---
 title: 《AI Agents in Depth》学习笔记（三）：用户记忆和知识库
-published: 2026-08-03
-updated: 2026-08-03
+published: 2026-08-06
+updated: 2026-08-06
 slug: 03-memory-knowledge
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
+image: api
+tags: [AI Agent, LLM]
 category: 学习笔记
-draft: true
+draft: false
 ---
 
 上一章解决单次交互内的上下文管理，本章处理更难的问题：对话结束后，Agent 如何仍然记住用户、记住知识。持久化记忆有两个尺度：**用户记忆**（User Memory）是针对单个用户的个性化记忆，让 Agent"懂你"；**知识库**（Knowledge Base）是所有用户共享的集体知识，让 Agent 成为"领域专家"。两者本质同源，共用向量检索、知识压缩等底层技术，也共同面对信息冲突、知识过期、检索不准。本章前半讲用户记忆的表示与管理，后半讲知识库的 RAG 技术栈，最后把 RAG 技术"反转回来"增强用户记忆，收束为双层记忆架构。
