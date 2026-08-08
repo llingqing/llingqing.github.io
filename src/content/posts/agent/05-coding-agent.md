@@ -1,12 +1,12 @@
 ---
 title: 《AI Agents in Depth》学习笔记（五）：Coding Agent 与代码生成
-published: 2026-08-03
-updated: 2026-08-03
+published: 2026-08-08
+updated: 2026-08-08
 slug: ai-agent-notes-05-coding-agent
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
+image: api
+tags: [AI Agent, LLM]
 category: 学习笔记
-draft: true
+draft: false
 ---
 
 第二、三章讲上下文工程，第四章讲工具设计，本章把这些构件组合起来，回答一个核心问题：**一个能处理任意任务的通用 Agent，架构长什么样？** 答案是：以开放任务为目标的通用 Agent，核心是一个 **Coding Agent**（能自主编写、修改和执行代码的 Agent）加上**文件系统**工作空间——从 Manus 到 OpenClaw 的实践都验证了这一范式：用少量通用工具构建 Coding Agent 运行时，再叠加浏览器自动化、网络搜索等能力模块。代码能担此重任，因为它是一种**元能力**——能在运行时动态创造新的工具和能力。代码对 Agent 的价值有两层：**思考**上形式化无歧义（"年龄大于 18 且已实名认证"写成 `age > 18 and is_verified`）；**表达**上，能跑通的代码本身就是逻辑自洽的证明，执行结果提供客观对错标准。本章前半讲如何构建可靠的 Coding Agent，后半展示元能力的六个发挥方向；本章也是全书"构建 Agent"部分的收官，此后转入"评估与进化"。
