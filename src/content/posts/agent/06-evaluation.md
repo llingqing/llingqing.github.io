@@ -1,12 +1,12 @@
 ---
 title: 《AI Agents in Depth》学习笔记（六）：Agent 的评估
-published: 2026-08-03
-updated: 2026-08-03
+published: 2026-08-09
+updated: 2026-08-09
 slug: ai-agent-notes-06-evaluation
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
+image: api
+tags: [AI Agent, LLM]
 category: 学习笔记
-draft: true
+draft: false
 ---
 
 构建 Agent 时，选模型、配工具、组织记忆与提示词等设计选择大多没有显而易见的答案。本章的解法是建立可重复的评估体系：用对比实验（改变一个变量看效果）与**消融实验**（Ablation Study，逐一关闭组件看性能变化）取代直觉——"没有度量就没有改进"。全章分三层：**评估环境**（在哪里测）、**评估方法**（怎么判）、**评估驱动的决策**（测了干什么），并延伸到可观测性、内部评估基础设施与通向第七章后训练的仿真环境。在全书脉络中，本章是第一章 Harness 工程中"验证"功能的系统化实现。
