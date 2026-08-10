@@ -1,11 +1,11 @@
 ---
 title: 《AI Agents in Depth》学习笔记（七）：模型后训练
-published: 2026-08-03
-updated: 2026-08-03
+published: 2026-08-10
+updated: 2026-08-10
 slug: ai-agent-notes-07-post-training
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
-category: 学习笔记
+image: api
+tags: [AI Agent, LLM]
+category: 学习笔记s
 draft: true
 ---
 
