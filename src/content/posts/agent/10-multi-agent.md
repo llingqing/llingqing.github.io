@@ -1,12 +1,12 @@
 ---
 title: 《AI Agents in Depth》学习笔记（十）：多 Agent 协作
-published: 2026-08-03
-updated: 2026-08-03
+published: 2026-08-31
+updated: 2026-08-31
 slug: ai-agent-notes-10-multi-agent
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
+image: api
+tags: [AI Agent, LLM]
 category: 学习笔记
-draft: true
+draft: false
 ---
 
 本章把视角从单个 Agent 扩展到 Agent 群体。在 OpenAI 的 AI 能力五等级（L1 对话者、L2 思考者、L3 智能体、L4 创新者、L5 组织 Organizations）中，多 Agent 协作常被类比为通向第五级的路径之一（Organizations 指"AI 能完成整个组织的工作"的能力级别，并非架构要求）；Google DeepMind 更把"大规模多 Agent 集体"列为通往超级智能（ASI）的关键路径之一——**群体的智能可以高于个体**，正如人类经由分工、协作、辩论与知识累积，社会整体智能远超任何天才个体。本章依次回答：多 Agent 系统怎么分类（两个设计维度）、何时真正需要多 Agent（新信息判据）、如何工程化（两大类架构 + 两套基础设施）、会怎样失败（失败模式），最后展望大规模 Agent 社会的涌现现象。

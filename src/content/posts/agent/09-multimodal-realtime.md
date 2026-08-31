@@ -1,12 +1,12 @@
 ---
 title: 《AI Agents in Depth》学习笔记（九）：多模态与实时交互
-published: 2026-08-03
-updated: 2026-08-03
+published: 2026-08-31
+updated: 2026-08-31
 slug: ai-agent-notes-09-multimodal
-image: ''
-tags: [AI Agent, LLM, 学习笔记]
+image: api
+tags: [AI Agent, LLM]
 category: 学习笔记
-draft: true
+draft: false
 ---
 
 前面各章的 Agent 都活在文本世界里，本章把它带出"对话框"，进入**多模态实时交互**。边界先划清：静态图像/文档理解已成熟并融入前面各章；多模态**生成**只是普通工具调用；本章聚焦"**实时性把多模态问题变难**"的三个场景——语音对话、GUI 操作（Computer Use）、机器人控制。三者卡点高度相似：多模态信息 + 延迟极度敏感（语音停顿超两秒让人焦躁，机器人毫秒级抖动可能碰撞），共同把架构从**串行流水线**推向**端到端模型**。两个可跨场景迁移的理论重点：**思考架构**（快慢思考如何协作）与**快慢接口**（Latent Bridge）。
