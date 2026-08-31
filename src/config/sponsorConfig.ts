@@ -38,7 +38,7 @@ export const sponsorConfig: SponsorConfig = {
 		// },
 		{
 			name: "Github",
-			icon: "fa6-brands:github",
+			icon: "fa7-brands:github",
 			qrCode: "",
 			link: "https://github.com/llingqing",
 			description: "点个Star就是最大的支持",
